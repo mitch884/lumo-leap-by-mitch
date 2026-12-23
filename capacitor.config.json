@@ -1,0 +1,10 @@
+{
+  "appId": "com.lumoleap.game",
+  "appName": "Lumo Leap",
+  "webDir": "docs",
+  "backgroundColor": "#8fd3e8",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false
+  }
+}
