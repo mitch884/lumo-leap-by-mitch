@@ -1,5 +1,5 @@
 // Keeps the game playable offline. Change VERSION whenever a file changes.
-const VERSION='lumo-9a2672ff6d';
+const VERSION='lumo-34e72d5c04';
 const FILES=[
  "./",
  "fonts/lilita-one-latin-400-normal.woff2",
@@ -27,6 +27,6 @@ self.addEventListener('install',e=>e.waitUntil(caches.open(VERSION).then(c=>c.ad
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('lumo-')&&n!==VERSION).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
-  if(e.request.mode==='navigate')e.respondWith(fetch(e.request).catch(()=>caches.match('./')));
+  if(e.request.mode==='navigate')e.respondWith(fetch(e.request).then(r=>{if(r.ok){const k=r.clone();e.waitUntil(caches.open(VERSION).then(c=>c.put('./',k)))}return r}).catch(()=>caches.match('./')));
   else e.respondWith(caches.open(VERSION).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)));
 });
