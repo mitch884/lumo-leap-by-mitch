@@ -1,5 +1,5 @@
 // Keeps the game playable offline. Change VERSION whenever a file changes.
-const VERSION='lumo-34e72d5c04';
+const VERSION='lumo-d75a47f2bf';
 const FILES=[
  "./",
  "fonts/lilita-one-latin-400-normal.woff2",
@@ -21,6 +21,7 @@ const FILES=[
  "vendor/addons/shaders/LuminosityHighPassShader.js",
  "vendor/addons/shaders/OutputShader.js",
  "vendor/addons/utils/BufferGeometryUtils.js",
+ "vendor/supabase.js",
  "vendor/three.module.min.js"
 ];
 self.addEventListener('install',e=>e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
