@@ -1,5 +1,5 @@
 // Keeps the game playable offline. Change VERSION whenever a file changes.
-const VERSION='lumo-8a80ed4842';
+const VERSION='lumo-5a11abb75a';
 const FILES=[
  "./",
  "fonts/lilita-one-latin-400-normal.woff2",
